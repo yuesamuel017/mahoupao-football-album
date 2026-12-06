@@ -1,4 +1,12 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>球队比赛入口</title>
-<p><a id="go" href="https://probe-coming-ownership-composed.trycloudflare.com/admin">打开比赛页面</a></p>
-<script>const a=document.querySelector('#go');if(location.hash==='#latest')a.pathname='/latest';location.replace(a.href);</script></html>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>比赛管理 · 球场影集</title>
+<style>body{max-width:34em;margin:12vh auto;padding:0 22px;font:17px/1.65 system-ui,sans-serif;color:#173528}
+a{display:inline-block;padding:9px 16px;margin:4px 6px 4px 0;border:1px solid #176444;border-radius:8px;color:#14573b}
+.primary{background:#14573b;color:white}[hidden]{display:none}</style>
+<h1 id="title">比赛管理</h1><p id="hint">使用部署后台的那台 Mac 时，请选本机登录。公网入口当前连接异常，手机或其他电脑可稍后重试。</p>
+<a id="local" class="primary" href="http://127.0.0.1:8765/admin">在这台 Mac 登录</a>
+<a id="remote" href="https://probe-coming-ownership-composed.trycloudflare.com/admin">公网登录</a>
+<script>if(location.hash==='#latest'){document.title='最近比赛 · 球场影集';document.querySelector('#title').textContent='最近比赛';
+document.querySelector('#hint').textContent='观看新比赛需要球队的 Mac 在线。';document.querySelector('#local').hidden=true;
+const a=document.querySelector('#remote');a.href='https://probe-coming-ownership-composed.trycloudflare.com/latest';a.textContent='打开最近的比赛';a.className='primary';
+location.replace(a.href);}</script></html>
